@@ -1,0 +1,4 @@
+build/
+*.o
+csv-duck
+test_csvduck
