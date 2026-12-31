@@ -1,21 +1,21 @@
 # csv-duck
 
-Utilitario de linha de comando em C++20 para inspecionar, filtrar, agregar e cruzar arquivos CSV diretamente no terminal, sem dependencias externas.
+Utilitario de linha de comando em C++20 para inspecionar, filtrar, agregar e cruzar arquivos CSV diretamente no terminal, sem dependências externas.
 
-## Compilacao
+## Compilação
 
 ```bash
 make
 make test
 ```
 
-O binario fica em `build/csv-duck`.
+O binário fica em `build/csv-duck`.
 
 ## Receitas rapidas
 
 ### 1. Perfilamento de schema e cardinalidade
 
-Infere tipos (`int64`, `double`, `bool`, `date`, `string`, `null`), conta valores nulos e estima valores distintos com HyperLogLog de 4096 registradores (erro padrao tipico ~1.6%).
+Infere tipos (`int64`, `double`, `bool`, `date`, `string`, `null`), conta valores nulos e estima valores distintos com HyperLogLog de 4096 registradores (erro padrão tipico ~1.6%).
 
 ```bash
 ./build/csv-duck vendas.csv --profile
@@ -42,7 +42,7 @@ Suporta `=`, `!=`, `<`, `<=`, `>`, `>=`, `~` (ECMAScript regex), `AND`, `OR` e p
 
 ### 3. Agregacao por grupo
 
-Funcoes disponiveis em `--agg`: `COUNT(*)`, `COUNT(col)`, `SUM(col)`, `AVG(col)`, `MIN(col)` e `MAX(col)`, com alias opcional via `AS`.
+Funções disponíveis em `--agg`: `COUNT(*)`, `COUNT(col)`, `SUM(col)`, `AVG(col)`, `MIN(col)` e `MAX(col)`, com alias opcional via `AS`.
 
 ```bash
 ./build/csv-duck vendas.csv \
@@ -55,7 +55,7 @@ Funcoes disponiveis em `--agg`: `COUNT(*)`, `COUNT(col)`, `SUM(col)`, `AVG(col)`
 
 ### 4. Hash Join entre dois CSVs
 
-Cruzamento `inner` ou `left` com indice hash construido em memoria sobre o arquivo da direita. Colunas com nome repetido recebem o prefixo `right.`.
+Cruzamento `inner` ou `left` com índice hash construido em memória sobre o arquivo da direita. Colunas com nome repetido recebem o prefixo `right.`.
 
 ```bash
 ./build/csv-duck pedidos.csv \
@@ -68,7 +68,7 @@ Cruzamento `inner` ou `left` com indice hash construido em memoria sobre o arqui
 
 ### 5. Conversao de formato
 
-Formatos aceitos em `--format`: `table`, `csv`, `markdown` e `jsonl`. No modo `jsonl`, inteiros, floats, booleanos e nulos sao serializados com tipo nativo.
+Formatos aceitos em `--format`: `table`, `csv`, `markdown` e `jsonl`. No modo `jsonl`, inteiros, floats, booleanos e nulos são serializados com tipo nativo.
 
 ```bash
 ./build/csv-duck entradas.csv --format jsonl > entradas.jsonl
@@ -78,5 +78,5 @@ Formatos aceitos em `--format`: `table`, `csv`, `markdown` e `jsonl`. No modo `j
 
 - Campos entre aspas com escape `""`.
 - Delimitadores e quebras de linha (`LF` ou `CRLF`) dentro de campos com aspas.
-- Linhas com colunas faltantes sao preenchidas com string vazia; linhas extras ampliam o cabecalho como `col_N`.
-- Erro explicito com numero da linha em aspas nao fechadas.
+- Linhas com colunas faltantes são preenchidas com string vazia; linhas extras ampliam o cabeçalho como `col_N`.
+- Erro explicito com número da linha em aspas não fechadas.
